@@ -1,0 +1,42 @@
+name: Copy live site into repo
+
+# One-time helper: downloads the files currently live on sink-that-roll.com
+# and commits them here, so this repo matches the real website.
+on:
+  push:
+    paths:
+      - ".github/workflows/sync-live-site.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download live files
+        run: |
+          set -euo pipefail
+          base="https://sink-that-roll.com"
+          mkdir -p assets
+          curl -fsSL "$base/" -o index.html
+          for f in style.css \
+                   assets/logo.webp assets/game-board.webp assets/sushi-closeup.webp \
+                   assets/date-night-table.webp assets/winning-moment.webp \
+                   assets/baloo.woff2 assets/nunito.woff2; do
+            curl -fsSL "$base/$f" -o "$f"
+          done
+          ls -la . assets
+          file assets/*
+          head -c 300 index.html; echo
+
+      - name: Commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git add -A index.html style.css assets
+          git commit -m "Copy current live site from sink-that-roll.com into repo"
+          git push
