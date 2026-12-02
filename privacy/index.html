@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Privacy | Sink That Roll</title>
 <meta name="description" content="How sink-that-roll.com uses cookies and the Meta Pixel.">
-<link rel="stylesheet" href="../style.css?v=2">
+<link rel="stylesheet" href="../style.css?v=3">
 </head>
 <body>
 <header class="legal-header">
@@ -29,14 +29,21 @@
 <li>basic technical details like your browser, device and IP address.</li>
 </ul>
 <p>We use this to see how our ads perform and to show Sink That Roll ads on Facebook and Instagram to people who have visited this site. Meta may connect this information to your Facebook or Instagram account and use it as described in <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">Meta’s Privacy Policy</a>.</p>
+<p>If you’re visiting from the European Union, the UK or Switzerland, the Meta Pixel stays off until you click “Accept” on our cookie banner. If your browser sends a Global Privacy Control signal, we leave it off too.</p>
 <p>We don’t sell your information, and we don’t collect your name, email or payment details on this site.</p>
 
 <h2>Your choices</h2>
 <ul>
 <li>Change which ads you see in your Facebook or Instagram settings, under Accounts Center → Ad preferences.</li>
 <li>Block or delete cookies in your browser settings.</li>
-<li>Opt out of interest-based ads from participating companies at <a href="https://optout.aboutads.info/" target="_blank" rel="noopener noreferrer">optout.aboutads.info</a>.</li>
+<li>Opt out of interest-based ads from participating companies at <a href="https://optout.aboutads.info/" target="_blank" rel="noopener noreferrer">optout.aboutads.info</a> (US) or <a href="https://www.youronlinechoices.eu/" target="_blank" rel="noopener noreferrer">youronlinechoices.eu</a> (Europe).</li>
 </ul>
+
+<h2>Your choice on this browser</h2>
+<p id="choice-status">Checking your current choice…</p>
+<div class="choice-buttons"><button type="button" class="button small" id="choice-allow">Allow the Meta Pixel</button><button type="button" class="cookie-no" id="choice-off">Turn it off</button></div>
+<p style="margin-top:14px">Turning it off stops new information from being sent. To remove cookies that are already saved, clear them in your browser settings.</p>
+<script>(function(){var K='str_cookie_choice',s=document.getElementById('choice-status');function g(){try{return localStorage.getItem(K)}catch(e){return null}}function set(v){try{localStorage.setItem(K,v)}catch(e){}show()}function show(){var c=g();s.textContent=c==='granted'?'Right now: the Meta Pixel is allowed on this browser.':c==='denied'?'Right now: the Meta Pixel is turned off on this browser.':'Right now: you haven’t made a choice on this browser yet.'}document.getElementById('choice-allow').onclick=function(){set('granted')};document.getElementById('choice-off').onclick=function(){set('denied')};show()})();</script>
 
 <h2>Questions</h2>
 <p>Send us a message on Instagram at <a href="https://www.instagram.com/sinkthatroll/" target="_blank" rel="noopener noreferrer">@sinkthatroll</a>.</p>
